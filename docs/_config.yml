@@ -1,0 +1,5 @@
+# GitHub Pages configuration
+theme: jekyll-theme-minimal
+title: "Suomalaisen Ruokaviennin Tavoitekartta"
+description: "Täydellinen digitaalinen ekosysteemi - 8 ulottuvuutta"
+lang: fi

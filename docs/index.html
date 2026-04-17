@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suomalaisen Ruokaviennin Tavoitekartta</title>
+    <meta name="description" content="Täydellinen digitaalinen ekosysteemi suomalaisen ruokaviennin koko arvoketjulle - 8 ulottuvuutta tuotannosta loppukuluttajaan">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .flag {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+
+        .badges {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 25px;
+            font-size: 0.95em;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 0;
+            display: flex;
+            border-bottom: 2px solid #e9ecef;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 18px 15px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: #e9ecef;
+        }
+
+        .tab-btn.active {
+            color: #1e3c72;
+            border-bottom-color: #1e3c72;
+            background: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 50px;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #2a5298;
+            margin: 30px 0 15px 0;
+            font-size: 1.6em;
+        }
+
+        h4 {
+            color: #1e3c72;
+            margin: 20px 0 10px 0;
+            font-size: 1.2em;
+        }
+
+        .dimension-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 35px 0;
+        }
+
+        .dimension-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid #1e3c72;
+            padding: 25px;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .dimension-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(30, 60, 114, 0.2);
+        }
+
+        .dimension-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .dimension-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 12px;
+        }
+
+        .dimension-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            border-left: 4px solid #2a5298;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .feature-card h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #1e88e5;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .info-box strong {
+            color: #1565c0;
+            font-size: 1.1em;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+            line-height: 1.8;
+        }
+
+        ul li {
+            margin: 8px 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 8px;
+            font-size: 1.1em;
+        }
+
+        .process-flow {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .flow-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #1e3c72;
+            min-width: 50px;
+        }
+
+        .flow-content {
+            flex: 1;
+            padding-left: 20px;
+        }
+
+        .flow-title {
+            font-weight: 600;
+            color: #2a5298;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .flow-desc {
+            color: #666;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+
+        footer a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .tab-content {
+                padding: 25px;
+            }
+            
+            .dimension-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .export-chain {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to right, #e3f2fd, #bbdefb);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .chain-actor {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .chain-arrow {
+            font-size: 2em;
+            color: #1e3c72;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 5px solid #f57c00;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="flag">🇫🇮</div>
+            <h1>Suomalaisen Ruokaviennin Tavoitekartta</h1>
+            <p class="subtitle">Täydellinen digitaalinen ekosysteemi - 8 ulottuvuutta</p>
+            <p style="font-size: 1.1em; margin-top: 15px;">Tuotannosta loppukuluttajaan | Kotimaasta maailmalle</p>
+            <div class="badges">
+                <span class="badge">🌍 Kansainvälinen</span>
+                <span class="badge">📊 8 Ulottuvuutta</span>
+                <span class="badge">🔗 Semanttinen</span>
+                <span class="badge">✅ Digitaalinen</span>
+                <span class="badge">🌱 Kestävä</span>
+            </div>
+        </header>
+
+        <nav>
+            <button class="tab-btn active" onclick="showTab('yleiskatsaus')">📋 Yleiskatsaus</button>
+            <button class="tab-btn" onclick="showTab('toimijat')">👥 Toimijat</button>
+            <button class="tab-btn" onclick="showTab('tuotteet')">🥩 Tuotteet</button>
+            <button class="tab-btn" onclick="showTab('dokumentit')">📄 Dokumentit</button>
+            <button class="tab-btn" onclick="showTab('markkinat')">🌍 Markkinat</button>
+            <button class="tab-btn" onclick="showTab('logistiikka')">🚚 Logistiikka</button>
+            <button class="tab-btn" onclick="showTab('saately')">⚖️ Säätely</button>
+            <button class="tab-btn" onclick="showTab('rahoitus')">💰 Rahoitus</button>
+            <button class="tab-btn" onclick="showTab('digitaalinen')">💻 Digitaalinen</button>
+        </nav>
+
+        <!-- YLEISKATSAUS -->
+        <div id="yleiskatsaus-tab" class="tab-content active">
+            <h2>🎯 Täydellinen Ruokaviennin Tavoitekartta</h2>
+            
+            <div class="info-box">
+                <strong>Miksi tämä kartta?</strong><br>
+                Nykyiset mallit suomalaisen ruokaviennin kuvaamiseen ovat puutteellisia. Ne keskittyvät tuotantoon ja logistiikkaan, mutta jättävät huomiotta:
+                <ul style="margin-top: 10px;">
+                    <li>Kansainvälisen vientiketjun kokonaisuudessaan</li>
+                    <li>Dokumentit ja tietovirrat (digitaalisen viennin ydin)</li>
+                    <li>Markkinat ja kaupallistamisen</li>
+                    <li>Rahoitus- ja sopimusrakenteet</li>
+                    <li>Digitaalisen ekosysteemin (W3C VC, semanttiset mallit)</li>
+                </ul>
+            </div>
+
+            <h3>🌟 8 Pääulottuvuutta</h3>
+            
+            <div class="dimension-grid">
+                <div class="dimension-card" onclick="showTab('toimijat')">
+                    <div class="dimension-number">1️⃣</div>
+                    <div class="dimension-title">TOIMIJAT & ROOLIT</div>
+                    <div class="dimension-desc">
+                        Kattava toimijaverkosto alkutuottajasta loppukuluttajaan. 
+                        15+ roolia tuotannosta, viennistä, kohdemarkkinasta ja tukitoiminnoista.
+                    </div>
+                </div>
+
+                <div class="dimension-card" onclick="showTab('tuotteet')">
+                    <div class="dimension-number">2️⃣</div>
+                    <div class="dimension-title">TUOTTEET & JÄLJITETTÄVYYS</div>
+                    <div class="dimension-desc">
+                        Tuoteryhmät, jalostusaste, erä-/lot-tason jäljitettävyys, alkuperä, 
+                        tuotanto-olosuhteet ja kylmäketjutiedot.
+                    </div>
+                </div>
+
+                <div class="dimension-card" onclick="showTab('dokumentit')">
+                    <div class="dimension-number">3️⃣</div>
+                    <div class="dimension-title">DOKUMENTIT & TIETOVIRRAT</div>
+                    <div class="dimension-desc">
+                        Terveystodistukset, sertifikaatit, laskut, kuljetusasiakirjat, analyysit. 
+                        Digitaalisen viennin kriittisin osa.
+                    </div>
+                </div>
+
+                <div class="dimension-card" onclick="showTab('markkinat')">
+                    <div class="dimension-number">4️⃣</div>
+                    <div class="dimension-title">MARKKINAT & KAUPALLISTAMINEN</div>
+                    <div class="dimension-desc">
+                        Kohdemarkkinat, vientikanavat, asiakassegmentit, kilpailutekijät, 
+                        hinnoittelu ja brändäys.
+                    </div>
+                </div>
+
+                <div class="dimension-card" onclick="showTab('logistiikka')">
+                    <div class="dimension-number">5️⃣</div>
+                    <div class="dimension-title">LOGISTIIKKA & TOIMITUSKETJU</div>
+                    <div class="dimension-desc">
+                        Varastointi, kylmäketju, kuljetus, tullaus, toimitusseuranta ja 
+                        olosuhteiden valvonta.
+                    </div>
+                </div>
+
+                <div class="dimension-card" onclick="showTab('saately')">
+                    <div class="dimension-number">6️⃣</div>
+                    <div class="dimension-title">SÄÄTELY & COMPLIANCE</div>
+                    <div class="dimension-desc">
+                        Ruokavirasto, Tulli, kohdemaan viranomaiset, turvallisuus, 
+                        hygienia ja vaatimustenmukaisuus.
+                    </div>
+                </div>
+
+                <div class="dimension-card" onclick="showTab('rahoitus')">
+                    <div class="dimension-number">7️⃣</div>
+                    <div class="dimension-title">RAHOITUS & SOPIMUKSET</div>
+                    <div class="dimension-desc">
+                        Kauppasopimukset, Incoterms, maksuehdot, remburssi, vientirahoitus, 
+                        vakuutukset ja vastuunjako.
+                    </div>
+                </div>
+
+                <div class="dimension-card" onclick="showTab('digitaalinen')">
+                    <div class="dimension-number">8️⃣</div>
+                    <div class="dimension-title">DIGITAALINEN EKOSYSTEEMI</div>
+                    <div class="dimension-desc">
+                        Master data, W3C VC, semanttiset mallit, rajapinnat, kestävyysdata, 
+                        ESG-raportointi ja tiedon jakaminen.
+                    </div>
+                </div>
+            </div>
+
+            <h3>📊 Kokonaisuus Numeroina</h3>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Pääulottuvuutta</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15+</div>
+                    <div class="stat-label">Toimijaroolia</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">20+</div>
+                    <div class="stat-label">Dokumenttityyppiä</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Tuoteryhmää</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">10+</div>
+                    <div class="stat-label">Kohdemarkkinaa</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Vientikanavaa</div>
+                </div>
+            </div>
+
+            <h3>🎯 Käyttötarkoitukset</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📈 Strateginen suunnittelu</h4>
+                    <p>Ruokaviennin kehitysohjelmat, strategiset linjaukset, visiopolut</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💻 Digitalisaatio</h4>
+                    <p>Tietomallit, rajapinnat, semanttiset ekosysteemit, W3C VC</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📚 Opetus & Koulutus</h4>
+                    <p>Ruokaviennin kokonaisuuden ymmärtäminen, AMK/yliopisto-opetus</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔬 Kehityshankkeet</h4>
+                    <p>Pilotit, kokeilut, innovaatiot, rahoitushakemukset</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⚖️ Viranomaistyö</h4>
+                    <p>Säätely, valvonta, yhteentoimivuus, rajapintojen standardointi</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🏢 Yrityskäyttö</h4>
+                    <p>Vientiprosessien kehittäminen, digitalisaatio, uudet markkinat</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Muut välilehdet luodaan seuraavaksi -->
+        <div id="toimijat-tab" class="tab-content">
+            <h2>👥 TOIMIJAT & ROOLIT</h2>
+            
+            <p style="font-size: 1.1em; margin-bottom: 30px;">
+                Ruokavienti on monimutkainen verkosto, jossa toimii 15+ eri roolia. 
+                Tämä ulottuvuus kuvaa kaikki keskeiset toimijat ja niiden vastuut.
+            </p>
+
+            <h3>🔄 Vientiketju Kokonaisuudessaan</h3>
+            <div class="export-chain">
+                <div class="chain-actor">
+                    <strong>🇫🇮 SUOMI</strong><br>
+                    <small>Tuotanto</small>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-actor">
+                    <strong>📦 VIENTI</strong><br>
+                    <small>Operaattori</small>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-actor">
+                    <strong>🚚 LOGISTIIKKA</strong><br>
+                    <small>Kuljetus</small>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-actor">
+                    <strong>🌍 KOHDEMAA</strong><br>
+                    <small>Maahantuoja</small>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-actor">
+                    <strong>🏪 JAKELU</strong><br>
+                    <small>Retail/Horeca</small>
+                </div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-actor">
+                    <strong>👤 KULUTTAJA</strong><br>
+                    <small>Loppuasiakas</small>
+                </div>
+            </div>
+
+            <h3>1. Tuotannon Toimijat</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🌾 Alkutuottaja</h4>
+                    <p><strong>Rooli:</strong> Viljelijä, kasvattaja, kalastaja</p>
+                    <p><strong>Vastuu:</strong> Raaka-aineen tuotanto, alkuperätodistukset, jäljitettävyys</p>
+                    <div class="tag-group">
+                        <span class="tag">Tilarekisteri</span>
+                        <span class="tag">Eläinterveys</span>
+                        <span class="tag">Eräkoodi</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🏭 Jalostaja / Valmistaja</h4>
+                    <p><strong>Rooli:</strong> Raaka-aineen jalostus tuotteiksi</p>
+                    <p><strong>Vastuu:</strong> Tuoteturvallisuus, hygienia, laatu, pakkaus</p>
+                    <div class="tag-group">
+                        <span class="tag">Laitosrekisteri</span>
+                        <span class="tag">HACCP</span>
+                        <span class="tag">IFS/BRC</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📦 Pakkaaja</h4>
+                    <p><strong>Rooli:</strong> Vientikelpoinen pakkaus ja merkintä</p>
+                    <p><strong>Vastuu:</strong> Pakkausmääräykset, kieliversiot, tuoteseloste</p>
+                    <div class="tag-group">
+                        <span class="tag">Pakkausmerkinnät</span>
+                        <span class="tag">Allergeenit</span>
+                        <span class="tag">GS1</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Viennin Toimijat</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🌍 Viejä / Export Operator</h4>
+                    <p><strong>Rooli:</strong> Viennin kokonaiskoordinointi</p>
+                    <p><strong>Vastuu:</strong> Kauppasopimus, vienti-ilmoitus, dokumentointi</p>
+                    <div class="tag-group">
+                        <span class="tag">EORI</span>
+                        <span class="tag">Vienti-ilmoitus</span>
+                        <span class="tag">Incoterms</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🚛 Logistiikkaoperaattori</h4>
+                    <p><strong>Rooli:</strong> Kuljetuksen järjestäminen</p>
+                    <p><strong>Vastuu:</strong> Kylmäketju, olosuhteet, toimitusseuranta</p>
+                    <div class="tag-group">
+                        <span class="tag">CMR</span>
+                        <span class="tag">Lämpötilaseuranta</span>
+                        <span class="tag">IoT</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛃 Tulliedustaja</h4>
+                    <p><strong>Rooli:</strong> Tullimuodollisuudet</p>
+                    <p><strong>Vastuu:</strong> Vienti-ilmoitus, tulliasiakirjat, lupatarkistukset</p>
+                    <div class="tag-group">
+                        <span class="tag">AES</span>
+                        <span class="tag">HS-koodit</span>
+                        <span class="tag">Alkuperä</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>3. Kohdemaan Toimijat</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🌐 Maahantuoja</h4>
+                    <p><strong>Rooli:</strong> Tuonnin koordinointi kohdemassa</p>
+                    <p><strong>Vastuu:</strong> Tuontimuodollisuudet, jakelu, markkinointituki</p>
+                    <div class="tag-group">
+                        <span class="tag">Tuontilupa</span>
+                        <span class="tag">Paikallinen säätely</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🏢 Jakelija / Agentti</h4>
+                    <p><strong>Rooli:</strong> Jakelu vähittäiskauppoihin/ravintola-alalle</p>
+                    <p><strong>Vastuu:</strong> Kanavavalinta, myynninedistäminen</p>
+                    <div class="tag-group">
+                        <span class="tag">Jakeluverkko</span>
+                        <span class="tag">Brändäys</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🏪 Vähittäiskauppa / Horeca</h4>
+                    <p><strong>Rooli:</strong> Myynti loppuasiakkaalle</p>
+                    <p><strong>Vastuu:</strong> Varastointi, esillepano, kuluttajainformaatio</p>
+                    <div class="tag-group">
+                        <span class="tag">Retail</span>
+                        <span class="tag">Food Service</span>
+                        <span class="tag">E-commerce</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>4. Tukitoiminnot</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>⚖️ Ruokavirasto</h4>
+                    <p><strong>Rooli:</strong> Elintarviketurvallisuuden valvonta</p>
+                    <p><strong>Vastuu:</strong> Terveystodistukset, laitoshyväksynnät, tarkastukset</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛃 Tulli</h4>
+                    <p><strong>Rooli:</strong> Vienti- ja tuontiasiakirjat</p>
+                    <p><strong>Vastuu:</strong> Tullimuodollisuudet, verotus, tilastointi</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🔬 Laboratorio</h4>
+                    <p><strong>Rooli:</strong> Analyysitodistukset</p>
+                    <p><strong>Vastuu:</strong> Mikrobiologia, jäämät, ravinto-arvot</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>✅ Sertifiointielin</h4>
+                    <p><strong>Rooli:</strong> Sertifiointijärjestelmät</p>
+                    <p><strong>Vastuu:</strong> IFS, BRC, Organic, MSC, Halal, Kosher</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🏦 Pankki / Rahoittaja</h4>
+                    <p><strong>Rooli:</strong> Maksuliikenteen ja rahoituksen järjestäminen</p>
+                    <p><strong>Vastuu:</strong> Remburssi, vientirahoitus, takaukset</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛡️ Vakuutusyhtiö</h4>
+                    <p><strong>Rooli:</strong> Riskienhallinta</p>
+                    <p><strong>Vastuu:</strong> Kuljetus-, luotto- ja vastuuvakuutukset</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Avainhuomio:</strong><br>
+                Digitaalinen ruokavienti edellyttää, että kaikki nämä toimijat jakavat tietoa saumattomasti. 
+                W3C Verifiable Credentials mahdollistaa luotettavan tiedonvaihdon ilman keskitettyä järjestelmää.
+            </div>
+        </div>
+
+        <!-- Lisää välilehdet seuraavaksi... -->
+        
+        <footer>
+        <!-- TUOTTEET -->
+        <div id="tuotteet-tab" class="tab-content">
+            <h2>🥩 TUOTTEET & JÄLJITETTÄVYYS</h2>
+            
+            <h3>Tuoteryhmät</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🥩 Liha</h4>
+                    <p>Nauta, sika, siipikarja, riista (hirvi, peura, villisika)</p>
+                    <div class="tag-group">
+                        <span class="tag">Eläinlääkintötodistus</span>
+                        <span class="tag">TSE-vapaus</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🐟 Kala</h4>
+                    <p>Lohi, silakka, kuha, muikku, kirjolohi, siika</p>
+                    <div class="tag-group">
+                        <span class="tag">MSC/ASC</span>
+                        <span class="tag">Kalapass</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🧀 Meijeri</h4>
+                    <p>Juusto, jogurtti, voi, maito, kerma, raejuusto</p>
+                    <div class="tag-group">
+                        <span class="tag">Kylmäketju</span>
+                        <span class="tag">Hygienia</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🌾 Vilja</h4>
+                    <p>Ohra, kaura, ruis, vehnä</p>
+                    <div class="tag-group">
+                        <span class="tag">GMO-vapaus</span>
+                        <span class="tag">Kasvinterveys</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🫐 Marjat</h4>
+                    <p>Mustikka, puolukka, lakka, tyrni, mansikka</p>
+                    <div class="tag-group">
+                        <span class="tag">Luonnontuote</span>
+                        <span class="tag">Organic</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🥕 Kasvikset</h4>
+                    <p>Peruna, porkkana, sipuli, salaatti</p>
+                    <div class="tag-group">
+                        <span class="tag">Torjunta-ainejäämät</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Jäljitettävyys Erä/Lot-tasolla</h3>
+            <div class="process-flow">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Tuotantoerä</div>
+                        <div class="flow-desc">Alkuperätila, tuotantopäivä, kasvatusolosuhteet</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Raaka-aine-erä</div>
+                        <div class="flow-desc">Vastaanottotarkastus, analyysitulokset, varastointiolosuhteet</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Valmistuserä / Lot</div>
+                        <div class="flow-desc">Valmistuspäivä, pakkauspäivä, säilyvyys, erätunnus</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Kylmäketjudata</div>
+                        <div class="flow-desc">Lämpötilalokit, poikkeamat, kuljetusolosuhteet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOKUMENTIT -->
+        <div id="dokumentit-tab" class="tab-content">
+            <h2>📄 DOKUMENTIT & TIETOVIRRAT</h2>
+            
+            <p style="font-size: 1.1em; margin-bottom: 25px;">
+                Digitaalisen ruokaviennin kriittisin osa. Ilman oikeita dokumentteja tuote ei ylitä rajaa.
+            </p>
+
+            <h3>Vientiasiakirjat</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🏥 Terveystodistus</h4>
+                    <p>Eläinlääkintötodistus eläinperäisille tuotteille. Ruokaviraston myöntämä.</p>
+                    <div class="tag-group">
+                        <span class="tag">TRACES</span>
+                        <span class="tag">EU-maat</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>📜 Alkuperätodistus</h4>
+                    <p>Certificate of Origin. Kauppakamarien tai Tullin myöntämä.</p>
+                    <div class="tag-group">
+                        <span class="tag">EUR.1</span>
+                        <span class="tag">GSP Form A</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🛃 Vienti-ilmoitus</h4>
+                    <p>Tullin vaatima vienti-ilmoitus (AES - Automated Export System)</p>
+                    <div class="tag-group">
+                        <span class="tag">MRN</span>
+                        <span class="tag">HS-koodit</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>💰 Kaupallinen lasku</h4>
+                    <p>Commercial Invoice - kaupan perusta</p>
+                    <div class="tag-group">
+                        <span class="tag">Incoterms</span>
+                        <span class="tag">Maksuehdot</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>📦 Pakkauslista</h4>
+                    <p>Packing List - sisällön eritelmä</p>
+                    <div class="tag-group">
+                        <span class="tag">Kollit</span>
+                        <span class="tag">Paino</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🚚 Kuljetusasiakirjat</h4>
+                    <p>CMR (maantie), Bill of Lading (meri), Air Waybill (lento)</p>
+                    <div class="tag-group">
+                        <span class="tag">Kuljetussopimus</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Tuotekohtaiset Todistukset</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔬 Analyysitodistukset</h4>
+                    <p>Mikrobiologia, jäämät, raskasmetallit, ravinto-arvot</p>
+                </div>
+                <div class="feature-card">
+                    <h4>✅ Laatusertifikaatit</h4>
+                    <p>IFS, BRC, ISO 22000, Organic, MSC/ASC</p>
+                </div>
+                <div class="feature-card">
+                    <h4>☪️ Uskonnolliset Sertifikaatit</h4>
+                    <p>Halal, Kosher</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💻 Digitaalinen Tiedonvaihto:</strong><br>
+                W3C Verifiable Credentials mahdollistaa terveystodistusten, analyysien ja sertifikaattien 
+                digitaalisen jakamisen turvallisesti ja todennettavasti. Jokainen dokumentti saa 
+                kryptografisen allekirjoituksen, joka todistaa sen aitouden.
+            </div>
+        </div>
+
+        <!-- MARKKINAT -->
+        <div id="markkinat-tab" class="tab-content">
+            <h2>🌍 MARKKINAT & KAUPALLISTAMINEN</h2>
+
+            <h3>Kohdemarkkinat</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🇪🇺 EU</h4>
+                    <p>Saksa, Ranska, Benelux, Baltia, Pohjoismaat</p>
+                    <div class="tag-group">
+                        <span class="tag">Sisämarkkina</span>
+                        <span class="tag">TRACES</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🇬🇧 Britannia</h4>
+                    <p>Post-Brexit erityissäännöt</p>
+                    <div class="tag-group">
+                        <span class="tag">Tullaus</span>
+                        <span class="tag">UKCA</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🇨🇳🇯🇵🇰🇷 Aasia</h4>
+                    <p>Kiina, Japani, Etelä-Korea, Singapore, Hong Kong</p>
+                    <div class="tag-group">
+                        <span class="tag">Premium</span>
+                        <span class="tag">Puhtaus</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🇦🇪🇸🇦 Lähi-itä</h4>
+                    <p>UAE, Saudi-Arabia, Qatar</p>
+                    <div class="tag-group">
+                        <span class="tag">Halal</span>
+                        <span class="tag">Luksuselintarvikkeet</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Vientikanavat</h3>
+            <div class="export-chain">
+                <div class="chain-actor">
+                    <strong>🏪 RETAIL</strong><br>
+                    <small>Vähittäiskauppa</small>
+                </div>
+                <div class="chain-actor">
+                    <strong>🍽️ HORECA</strong><br>
+                    <small>Hotelli/Ravintola</small>
+                </div>
+                <div class="chain-actor">
+                    <strong>🏭 B2B</strong><br>
+                    <small>Teolliset ostajat</small>
+                </div>
+                <div class="chain-actor">
+                    <strong>🛒 E-COMMERCE</strong><br>
+                    <small>Verkkokauppa</small>
+                </div>
+            </div>
+
+            <h3>Suomalaisen Ruokaviennin Kilpailutekijät</h3>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">🌲</div>
+                    <div class="stat-label">Puhdas Luonto</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">🐄</div>
+                    <div class="stat-label">Eläinten Hyvinvointi</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">🔍</div>
+                    <div class="stat-label">Jäljitettävyys</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">✅</div>
+                    <div class="stat-label">Turvallisuus</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">🌱</div>
+                    <div class="stat-label">Kestävyys</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">⭐</div>
+                    <div class="stat-label">Premium-laatu</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGISTIIKKA -->
+        <div id="logistiikka-tab" class="tab-content">
+            <h2>🚚 LOGISTIIKKA & TOIMITUSKETJU</h2>
+
+            <h3>Kylmäketju - Elintarvikeviennin Ydin</h3>
+            <div class="info-box">
+                Elintarvikkeiden vienti ei ole pelkkää kuljetusta. Se on olosuhteiden hallintaa. 
+                Lämpötila, kosteus ja hygienia on varmistettava koko ketjussa.
+            </div>
+
+            <div class="process-flow">
+                <div class="flow-step">
+                    <div class="flow-number">❄️</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Tuotantovarastot</div>
+                        <div class="flow-desc">Kylmävarastointi, lämpötilaseuranta, FIFO-periaate</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">🚛</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Kuljetus Satamaan/Lentokentälle</div>
+                        <div class="flow-desc">Kylmäauto, IoT-sensorit, reaaliaikaseuranta</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">🏢</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Vientiterminaali</div>
+                        <div class="flow-desc">Kylmävarasto, tulliselvitys, kontitus/lastaus</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">🚢</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Meri-/Lentokulj etus</div>
+                        <div class="flow-desc">Reeferkontti, lämpötilavalvonta, ETA-seuranta</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">🏪</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Kohdemaan Jakelu</div>
+                        <div class="flow-desc">Tuontivarastointi, jakelu vähittäiskauppaan</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Incoterms - Toimitusehdot</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>EXW - Ex Works</h4>
+                    <p>Ostaja vastaa kaikesta kuljetuksesta ja riskeistä</p>
+                </div>
+                <div class="feature-card">
+                    <h4>FCA - Free Carrier</h4>
+                    <p>Myyjä toimittaa rahdinkuljettajalle</p>
+                </div>
+                <div class="feature-card">
+                    <h4>CPT - Carriage Paid To</h4>
+                    <p>Myyjä maksaa kuljetuksen määräpaikkaan</p>
+                </div>
+                <div class="feature-card">
+                    <h4>DAP - Delivered At Place</h4>
+                    <p>Myyjä vastaa kuljetuksesta määräpaikkaan</p>
+                </div>
+                <div class="feature-card">
+                    <h4>DDP - Delivered Duty Paid</h4>
+                    <p>Myyjä vastaa kaikesta sisältäen tullauksen</p>
+                </div>
+                <div class="feature-card">
+                    <h4>FOB - Free On Board</h4>
+                    <p>Meriliikenne, vastuu siirtyy laivaan lastattaessa</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SÄÄTELY -->
+        <div id="saately-tab" class="tab-content">
+            <h2>⚖️ SÄÄTELY & COMPLIANCE</h2>
+
+            <h3>Viranomaiset</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🇫🇮 Ruokavirasto</h4>
+                    <p><strong>Vastuu:</strong></p>
+                    <ul>
+                        <li>Elintarviketurvallisuuden valvonta</li>
+                        <li>Eläinlääkintätodistukset</li>
+                        <li>Laitoshyväksynnät</li>
+                        <li>Kasvinterveystodistukset</li>
+                    </ul>
+                    <div class="tag-group">
+                        <span class="tag">TRACES</span>
+                        <span class="tag">IMSOC</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛃 Tulli</h4>
+                    <p><strong>Vastuu:</strong></p>
+                    <ul>
+                        <li>Vienti-ilmoitusten käsittely</li>
+                        <li>Tullimuodollisuudet</li>
+                        <li>Alkuperätodistukset</li>
+                        <li>Tilastointi</li>
+                    </ul>
+                    <div class="tag-group">
+                        <span class="tag">AES</span>
+                        <span class="tag">EORI</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🌍 Kohdemaan Viranomaiset</h4>
+                    <p><strong>Vastuu:</strong></p>
+                    <ul>
+                        <li>Tuontiluvan myöntäminen</li>
+                        <li>Rajavalvonta</li>
+                        <li>Paikallinen lainsäädäntö</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Elintarviketurvallisuus</h3>
+            <div class="process-flow">
+                <div class="flow-step">
+                    <div class="flow-number">HACCP</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Vaarojen Hallinta</div>
+                        <div class="flow-desc">Biologiset, kemialliset, fysikaaliset vaarat</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">GMP/GHP</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Hyvät Käytännöt</div>
+                        <div class="flow-desc">Tuotantohygienia, henkilöstöhygienia</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">Jäljitettävyys</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Yksi Askel Eteen/Taakse</div>
+                        <div class="flow-desc">EU:n elintarvikelainsäädännön vaatimus</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Sertifiointijärjestelmät</h3>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">IFS</div>
+                    <div class="stat-label">International Featured Standards</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">BRC</div>
+                    <div class="stat-label">British Retail Consortium</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">ISO 22000</div>
+                    <div class="stat-label">Elintarviketurvallisuus</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">MSC/ASC</div>
+                    <div class="stat-label">Kestävä Kalastus</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">Organic</div>
+                    <div class="stat-label">Luonnonmukainen Tuotanto</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">Halal</div>
+                    <div class="stat-label">Islamilainen Ruoka</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RAHOITUS -->
+        <div id="rahoitus-tab" class="tab-content">
+            <h2>💰 RAHOITUS & SOPIMUKSET</h2>
+
+            <h3>Kauppasopimus</h3>
+            <div class="info-box">
+                <strong>Kauppasopimus</strong> määrittelee kaiken: tuote, määrä, hinta, toimitusehdot, 
+                maksuehdot, vastuunjako ja riidanratkaisu.
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📜 Toimitusehdot (Incoterms)</h4>
+                    <p>Määrittää vastuunjaon kustannuksista ja riskeistä</p>
+                    <div class="tag-group">
+                        <span class="tag">ICC Rules</span>
+                        <span class="tag">Incoterms 2020</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>💳 Maksuehdot</h4>
+                    <p>Milloin ja miten maksu suoritetaan</p>
+                    <div class="tag-group">
+                        <span class="tag">Ennakko</span>
+                        <span class="tag">Avoin lasku</span>
+                        <span class="tag">30-90 päivää</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Maksutavat Kansainvälisessä Kaupassa</h3>
+            <div class="process-flow">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Ennakkomaksu</div>
+                        <div class="flow-desc">Ostaja maksaa ennen toimitusta. Vähäriski myyjälle, suuri riski ostajalle.</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Remburssi (Letter of Credit)</div>
+                        <div class="flow-desc">Pankki takaa maksun, kun dokumentit ovat kunnossa. Tasapuolinen riski.</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Perintä (Documentary Collection)</div>
+                        <div class="flow-desc">Pankki välittää dokumentit ja maksun. Kohtuullinen riski molemmille.</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Avoin Lasku</div>
+                        <div class="flow-desc">Maksu toimituksen jälkeen (esim. netto 30 pv). Riski myyjällä.</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Rahoitus & Vakuutukset</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🏦 Vientirahoitus</h4>
+                    <p>Finnvera, pankit - rahoitus ennen maksua</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Factoring</h4>
+                    <p>Myyntisaamisten myynti rahoitusyhtiölle</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🛡️ Kuljetusvakuutus</h4>
+                    <p>Vakuutus tavaravaurioilta ja katoamiselta</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💼 Luottovakuutus</h4>
+                    <p>Suoja ostajan maksukyvyttömyydeltä</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Trade Finance Ruokaviennissä:</strong><br>
+                Elintarvikkeet ovat helposti pilaantuvia ja vaativat nopeita toimituksia. 
+                Viejän kassavirta kärsii, jos maksut viivästyvät. Siksi vientirahoitus ja 
+                luottovakuutukset ovat kriittisiä.
+            </div>
+        </div>
+
+        <!-- DIGITAALINEN -->
+        <div id="digitaalinen-tab" class="tab-content">
+            <h2>💻 DIGITAALINEN EKOSYSTEEMI</h2>
+
+            <p style="font-size: 1.2em; margin-bottom: 30px;">
+                Tulevaisuuden ruokavienti on täysin digitaalinen. Paperitodistukset korvautuvat 
+                <strong>W3C Verifiable Credentials</strong> -todistuksilla, jotka ovat 
+                kryptografisesti allekirjoitettuja ja välittömästi todennettavissa.
+            </p>
+
+            <h3>Semanttiset Tietomallit</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔗 JSON-LD</h4>
+                    <p>Linkitetty data - tiedon semanttinen kuvaus</p>
+                    <div class="tag-group">
+                        <span class="tag">W3C Standard</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>📚 GS1 EPCIS</h4>
+                    <p>Jäljitettävyyden kansainvälinen standardi</p>
+                    <div class="tag-group">
+                        <span class="tag">Event-based</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🌐 UN/CEFACT</h4>
+                    <p>Kansainvälisen kaupan tietomallit</p>
+                    <div class="tag-group">
+                        <span class="tag">Cross-Border Trade</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h4>🇫🇮 busdoc</h4>
+                    <p>Suomalainen liiketoiminta-asiakirjojen sanasto</p>
+                    <div class="tag-group">
+                        <span class="tag">Semanttinen</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>W3C Verifiable Credentials - Digitaaliset Todistukset</h3>
+            <div class="info-box">
+                <strong>W3C VC = Digitaalinen passi elintarvikkeille</strong><br><br>
+                Jokainen todistus (terveystodistus, analyysitulos, sertifikaatti) muuttuu 
+                digitaaliseksi Verifiable Credentialiksi, jolla on:
+                <ul style="margin-top: 10px;">
+                    <li>✅ <strong>Kryptografinen allekirjoitus</strong> (todistaa myöntäjän)</li>
+                    <li>✅ <strong>Ajantasainen tila</strong> (voidaan peruuttaa)</li>
+                    <li>✅ <strong>Yksityisyys</strong> (valikoiva paljastaminen)</li>
+                    <li>✅ <strong>Yhteentoimivuus</strong> (toimii kaikkialla maailmassa)</li>
+                </ul>
+            </div>
+
+            <div class="process-flow">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Myöntäjä (Issuer)</div>
+                        <div class="flow-desc">Ruokavirasto myöntää terveystodistuksen VC-muodossa</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Haltija (Holder)</div>
+                        <div class="flow-desc">Viejä vastaanottaa VC:n omaan lompakkoonsa (EU Business Wallet)</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-content">
+                        <div class="flow-title">Todentaja (Verifier)</div>
+                        <div class="flow-desc">Kohdemaan Tulli todentaa VC:n kryptografisesti</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Kestävyysdata ja ESG-raportointi</h3>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">🌡️</div>
+                    <div class="stat-label">Hiilijalanjälki</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">💧</div>
+                    <div class="stat-label">Vesijalanjälki</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">🐄</div>
+                    <div class="stat-label">Eläinten Hyvinvointi</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">🌳</div>
+                    <div class="stat-label">Biodiversiteetti</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">♻️</div>
+                    <div class="stat-label">Kiertotalous</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">📊</div>
+                    <div class="stat-label">ESG-raportointi</div>
+                </div>
+            </div>
+
+            <h3>Digitaalisen Ekosysteemin Hyödyt</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>⚡ Nopeus</h4>
+                    <p>Dokumentit siirtyvät välittömästi, ei postia tai faxia</p>
+                </div>
+                <div class="feature-card">
+                    <h4>✅ Luotettavuus</h4>
+                    <p>Kryptografinen todennettavuus, ei väärentämisen riskiä</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💰 Kustannustehokkuus</h4>
+                    <p>Ei paperia, tulostusta, postitusta, manuaalista käsittelyä</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌍 Kansainvälinen Yhteentoimivuus</h4>
+                    <p>Samat standardit toimivat kaikkialla</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔍 Läpinäkyvyys</h4>
+                    <p>Koko ketju näkyy reaaliajassa</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌱 Kestävyys</h4>
+                    <p>Hiilijalanjälkidata mukana jokaisessa tuotteessa</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>🚀 EU Business Wallet:</strong><br>
+                EU:n tuleva digitaalinen lompakko yrityksille (eIDAS 2.0). Kaikki todistukset, 
+                lisenssit ja sertifikaatit yhdessä paikassa. Ruokaviejä voi esittää 
+                terveystodistuksen, alkuperätodistuksen ja analyysitulokset yhtenä pakettinaykstä click-klikkauksella.
+            </div>
+        </div>
+
+            <p>
+                <strong>Suomalaisen Ruokaviennin Tavoitekartta</strong> | 2026<br>
+                <a href="https://github.com/jgmikael/finnish-food-export" target="_blank">GitHub Repository</a> |
+                <a href="mailto:mikael@example.com">Ota yhteyttä</a>
+            </p>
+            <p style="margin-top: 15px; color: #666;">
+                Kehitetty osana suomalaisen ruokaviennin digitalisaatiohanketta
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab
+            const selectedTab = document.getElementById(`${tabName}-tab`);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+            
+            // Update button states
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            const activeButton = Array.from(buttons).find(btn => 
+                btn.textContent.toLowerCase().includes(tabName.substring(0, 4))
+            );
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
